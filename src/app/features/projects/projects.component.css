@@ -1,0 +1,144 @@
+.project-card {
+  border-radius: 1.25rem;
+}
+
+.project-cover-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: block;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-cover-frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 290px;
+  background: #060918;
+}
+
+.project-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+/* Hides the bottom disconnected-backend status line in the landing screenshot */
+.cover-crop-bottom .project-cover-img {
+  height: 122%;
+  object-position: top center;
+}
+
+.project-cover-btn:hover .project-cover-img {
+  transform: scale(1.035);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(5, 8, 22, 0.72) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1rem;
+  opacity: 0.92;
+  transition: opacity 0.25s ease;
+}
+
+.overlay-pill {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #f1f5f9;
+  background: rgba(5, 8, 22, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.featured-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-sky);
+}
+
+.project-role {
+  color: var(--text-muted);
+}
+
+/* Ongoing Voice Assistant Minimal Graphic */
+.ongoing-visual {
+  min-height: 185px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.2) 0%, transparent 62%),
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.voice-orb {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-size: 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 10px rgba(99, 102, 241, 0.14), 0 0 0 20px rgba(56, 189, 248, 0.07);
+}
+
+.wave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+}
+
+.wave-bars span {
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  opacity: 0.8;
+}
+
+.wave-bars span:nth-child(1) {
+  height: 8px;
+}
+.wave-bars span:nth-child(2) {
+  height: 15px;
+}
+.wave-bars span:nth-child(3) {
+  height: 20px;
+}
+.wave-bars span:nth-child(4) {
+  height: 13px;
+}
+.wave-bars span:nth-child(5) {
+  height: 7px;
+}
+
+.next-slot-card {
+  border-style: dashed;
+}
+
+.next-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.9rem;
+  background: var(--accent-gradient-soft);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--accent-sky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}

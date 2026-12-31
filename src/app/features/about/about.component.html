@@ -1,0 +1,68 @@
+<section id="about" class="portfolio-section">
+  <div class="container">
+    <app-section-header
+      eyebrow="About Me"
+      title="Practical frontend engineering with a curious mindset"
+      subtitle="Focused on building clean, dependable web interfaces today while exploring data and AI-powered experiences for tomorrow."
+    />
+
+    <div class="row g-4 align-items-stretch">
+      <!-- Narrative -->
+      <div class="col-lg-6">
+        <div class="surface-card h-100 p-4 p-lg-5 d-flex flex-column justify-content-between">
+          <div class="about-copy text-secondary-custom">
+            <p>
+              I'm <strong>Aditya Gujar Pasi</strong>, a <strong>BCA student</strong> at
+              St. Aloysius College (Autonomous) and a Frontend / Angular Developer based in
+              <strong>Jabalpur, Madhya Pradesh, India</strong>. I enjoy turning product ideas into
+              clean, structured, and responsive web interfaces that feel natural across devices.
+            </p>
+            <p>
+              During my internship at <strong>Crimsons Systems</strong>, I contributed to the
+              frontend of <strong>PolyGlotAI</strong> — an AI-powered multilingual platform — where
+              I worked with Angular, Bootstrap, HTML, CSS, and JavaScript to build reusable
+              components, responsive layouts, routing, and core UI flows.
+            </p>
+            <p class="mb-0">
+              Alongside frontend development, I have a strong interest in
+              <strong>Data Analytics</strong> and <strong>emerging AI technologies</strong>. I'm
+              currently open to both <strong>full-time frontend opportunities</strong> and
+              <strong>freelance web projects</strong>.
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4 pt-2">
+            <span class="tech-pill-subtle">
+              <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Jabalpur, India
+            </span>
+            <span class="tech-pill-subtle">
+              <i class="bi bi-briefcase me-1" aria-hidden="true"></i>Jobs &amp; Freelance
+            </span>
+            <span class="tech-pill-subtle">
+              <i class="bi bi-translate me-1" aria-hidden="true"></i>English / Hindi
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focus Cards -->
+      <div class="col-lg-6">
+        <div class="d-flex flex-column gap-3 h-100 justify-content-between">
+          @for (area of focusAreas(); track area.title) {
+            <article class="surface-card surface-card-hover p-4 focus-card flex-fill">
+              <div class="d-flex align-items-start gap-3">
+                <div class="focus-icon" aria-hidden="true">
+                  <i [class]="'bi ' + area.icon"></i>
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">{{ area.title }}</h3>
+                  <p class="text-muted-custom small mb-0">{{ area.description }}</p>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,120 @@
+<section id="home" class="hero-section d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left: Intro -->
+      <div class="col-lg-7">
+        <div class="animate-fade-up">
+          <span class="status-pill-success">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ profile().availability }}
+          </span>
+        </div>
+
+        <h1 class="hero-name mt-4 mb-2 animate-fade-up animate-delay-1">
+          Hi, I'm <span class="text-aurora">{{ profile().name }}</span>
+        </h1>
+
+        <p class="hero-role font-mono-label mb-3 animate-fade-up animate-delay-1">
+          {{ profile().role }}
+        </p>
+
+        <p class="hero-summary text-secondary-custom mb-3 animate-fade-up animate-delay-2">
+          {{ profile().summary }}
+        </p>
+
+        <div class="hero-meta d-flex flex-wrap align-items-center gap-3 mb-4 animate-fade-up animate-delay-2">
+          <span class="meta-item text-muted-custom">
+            <i class="bi bi-geo-alt text-aurora-icon" aria-hidden="true"></i>
+            {{ profile().location }}
+          </span>
+          <span class="meta-divider d-none d-sm-inline" aria-hidden="true">•</span>
+          <span class="meta-item text-muted-custom">
+            <i class="bi bi-briefcase text-aurora-icon" aria-hidden="true"></i>
+            Ex-Intern · Crimsons Systems (Aug–Sep 2026)
+          </span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="d-flex flex-wrap gap-3 animate-fade-up animate-delay-3">
+          <a href="#projects" class="btn-aurora">
+            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+            View Projects
+          </a>
+
+          <a href="#contact" class="btn-glass">
+            <i class="bi bi-send" aria-hidden="true"></i>
+            Contact Me
+          </a>
+
+          @if (profile().hasResumeFile) {
+            <a [href]="profile().resumeUrl" download="Aditya_Gujar_Pasi_Resume.pdf" class="btn-glass">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              Resume PDF
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="btn-glass"
+              (click)="onResumePlaceholderClick()"
+              title="Add public/resume.pdf and set hasResumeFile: true"
+            >
+              <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+              Resume
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Right: Profile / Monogram Visual Card -->
+      <div class="col-lg-5 animate-fade-up animate-delay-2">
+        <div class="hero-visual-card surface-card p-4 p-xl-5">
+          <div class="text-center mb-4">
+            <div class="avatar-ring mx-auto">
+              @if (profile().profileImageUrl) {
+                <img
+                  [src]="profile().profileImageUrl"
+                  [alt]="profile().name"
+                  class="avatar-img"
+                />
+              } @else {
+                <div class="avatar-monogram font-mono-label" [attr.aria-label]="profile().name">
+                  {{ profile().initials }}
+                </div>
+              }
+            </div>
+            <h2 class="h5 fw-bold mt-3 mb-1">{{ profile().name }}</h2>
+            <p class="small font-mono-label text-muted-custom mb-0">Angular · Bootstrap · UI</p>
+          </div>
+
+          <hr class="card-divider my-3" />
+
+          <div class="d-flex flex-column gap-3">
+            <div class="profile-row">
+              <span class="profile-icon" aria-hidden="true"><i class="bi bi-code-square"></i></span>
+              <div>
+                <div class="small text-muted-custom">Core Focus</div>
+                <div class="fw-semibold small">Angular &amp; Responsive Web UI</div>
+              </div>
+            </div>
+
+            <div class="profile-row">
+              <span class="profile-icon" aria-hidden="true"><i class="bi bi-building"></i></span>
+              <div>
+                <div class="small text-muted-custom">Internship</div>
+                <div class="fw-semibold small">Crimsons Systems (PolyGlotAI)</div>
+              </div>
+            </div>
+
+            <div class="profile-row">
+              <span class="profile-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+              <div>
+                <div class="small text-muted-custom">Exploring</div>
+                <div class="fw-semibold small">Data Analytics &amp; Emerging AI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

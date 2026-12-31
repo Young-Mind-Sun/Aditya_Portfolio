@@ -1,0 +1,96 @@
+<section id="experience" class="portfolio-section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Experience"
+      title="Hands-on industry experience"
+      subtitle="Contributing to real-world Angular frontend development and responsive web interfaces."
+    />
+
+    <div class="timeline-wrapper">
+      @for (exp of experiences(); track exp.company + exp.role) {
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true">
+            <span class="marker-dot"></span>
+          </div>
+
+          <div class="surface-card surface-card-hover p-4 p-lg-5">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+              <div>
+                <h3 class="h4 fw-bold mb-1">{{ exp.role }}</h3>
+                <div class="d-flex flex-wrap align-items-center gap-2 text-secondary-custom">
+                  <span class="fw-semibold company-name">
+                    <i class="bi bi-building me-1" aria-hidden="true"></i>{{ exp.company }}
+                  </span>
+                  <span class="text-muted-custom" aria-hidden="true">•</span>
+                  <span class="small text-muted-custom">
+                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ exp.location }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="tech-pill-subtle">
+                  <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ exp.period }}
+                </span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <span class="project-tag font-mono-label">
+                <i class="bi bi-rocket-takeoff me-1" aria-hidden="true"></i>Project: {{ exp.projectName }}
+              </span>
+            </div>
+
+            <p class="text-secondary-custom mb-3">{{ exp.summary }}</p>
+
+            <ul class="resp-list mb-4">
+              @for (item of exp.responsibilities; track item) {
+                <li class="text-secondary-custom">{{ item }}</li>
+              }
+            </ul>
+
+            <div class="d-flex flex-wrap gap-2">
+              @for (tech of exp.technologies; track tech) {
+                <span class="tech-pill">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+
+      @for (edu of education(); track edu.institution + edu.degree) {
+        <article class="timeline-item">
+          <div class="timeline-marker" aria-hidden="true">
+            <span class="marker-dot"></span>
+          </div>
+
+          <div class="surface-card surface-card-hover p-4 p-lg-5">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-2">
+              <div>
+                <span class="small font-mono-label text-uppercase company-name d-inline-flex align-items-center gap-1 mb-1">
+                  <i class="bi bi-mortarboard" aria-hidden="true"></i>Education
+                </span>
+                <h3 class="h5 fw-bold mb-1">{{ edu.degree }}</h3>
+                <div class="d-flex flex-wrap align-items-center gap-2 text-secondary-custom small">
+                  <span class="fw-semibold">{{ edu.institution }}</span>
+                  <span class="text-muted-custom" aria-hidden="true">•</span>
+                  <span class="text-muted-custom">
+                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ edu.location }}
+                  </span>
+                </div>
+              </div>
+
+              <span class="tech-pill-subtle">
+                <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ edu.period }}
+              </span>
+            </div>
+
+            <p class="text-muted-custom small mb-0 mt-2">
+              <i class="bi bi-award me-1 company-name" aria-hidden="true"></i>{{ edu.score }}
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

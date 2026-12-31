@@ -1,0 +1,86 @@
+.email-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.9rem;
+}
+
+.email-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.email-link:hover {
+  color: var(--accent-sky);
+}
+
+.placeholder-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+  border: 1px solid var(--status-progress-border);
+}
+
+.mini-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mini-action-btn:hover,
+.mini-action-btn:focus-visible {
+  color: var(--accent-sky);
+  border-color: var(--border-hover);
+}
+
+.feedback-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+}
+
+.feedback-success {
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+.feedback-warning {
+  background: var(--status-progress-bg);
+  border-color: var(--status-progress-border);
+  color: var(--status-progress-text);
+}
+
+.feedback-error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+:host-context([data-bs-theme='light']) .feedback-error {
+  color: #b91c1c;
+}
+
+.submit-btn {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .submit-btn {
+    width: auto;
+    min-width: 180px;
+  }
+}

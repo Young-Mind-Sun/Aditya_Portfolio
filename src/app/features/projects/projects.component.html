@@ -1,0 +1,142 @@
+<section id="projects" class="portfolio-section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Projects"
+      title="Selected work &amp; active exploration"
+      subtitle="Genuine work from my internship and ongoing Angular learning — no placeholder or fabricated projects."
+    />
+
+    <div class="row g-4">
+      @for (project of projects(); track project.id) {
+        <div [class]="project.featured ? 'col-12' : 'col-lg-7'">
+          <article class="surface-card surface-card-hover project-card overflow-hidden h-100">
+            <div class="row g-0 h-100">
+              <!-- Visual Preview -->
+              <div [class]="project.featured ? 'col-lg-6' : 'col-12'">
+                @if (project.screenshots.length > 0) {
+                  @let cover = project.screenshots[0];
+                  <button
+                    type="button"
+                    class="project-cover-btn w-100 h-100"
+                    (click)="openProject(project)"
+                    [attr.aria-label]="'Inspect screenshots and details for ' + project.title"
+                  >
+                    <div
+                      class="project-cover-frame h-100"
+                      [class.cover-crop-bottom]="cover.cropBottom"
+                    >
+                      <img [src]="cover.src" [alt]="cover.alt" class="project-cover-img" loading="lazy" />
+                      <span class="cover-overlay">
+                        <span class="overlay-pill">
+                          <i class="bi bi-images me-1" aria-hidden="true"></i>
+                          {{ project.screenshots.length }} Screenshots
+                        </span>
+                      </span>
+                    </div>
+                  </button>
+                } @else {
+                  <!-- Ongoing Project Minimal Visual Header -->
+                  <div class="ongoing-visual p-4 d-flex flex-column justify-content-center align-items-center text-center">
+                    <div class="voice-orb" aria-hidden="true">
+                      <i class="bi bi-mic-fill"></i>
+                    </div>
+                    <div class="wave-bars mt-3" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="small font-mono-label text-muted-custom mt-2">
+                      Active Angular Workspace
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <!-- Content -->
+              <div [class]="project.featured ? 'col-lg-6' : 'col-12'">
+                <div class="p-4 p-lg-5 d-flex flex-column h-100 justify-content-between">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                      <span
+                        [class]="
+                          project.status === 'In Progress'
+                            ? 'status-pill-progress'
+                            : 'status-pill-success'
+                        "
+                      >
+                        @if (project.status === 'In Progress') {
+                          <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                        } @else {
+                          <i class="bi bi-star-fill" aria-hidden="true"></i>
+                        }
+                        {{ project.status }}
+                      </span>
+
+                      @if (project.featured) {
+                        <span class="featured-label font-mono-label">Featured</span>
+                      }
+                    </div>
+
+                    <h3 class="h3 fw-bold mb-1">{{ project.title }}</h3>
+                    <p class="small font-mono-label project-role mb-3">{{ project.role }}</p>
+                    <p class="text-secondary-custom mb-4">{{ project.summary }}</p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                      @for (tech of project.technologies; track tech) {
+                        <span class="tech-pill">{{ tech }}</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+                    <button type="button" class="btn-aurora" (click)="openProject(project)">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                      {{ project.screenshots.length > 0 ? 'View Details & Gallery' : 'View Details' }}
+                    </button>
+
+                    @if (project.liveUrl) {
+                      <a
+                        [href]="project.liveUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-glass"
+                      >
+                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Live
+                      </a>
+                    }
+
+                    @if (project.githubUrl) {
+                      <a
+                        [href]="project.githubUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-glass"
+                      >
+                        <i class="bi bi-github" aria-hidden="true"></i>Code
+                      </a>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+
+      <!-- Honest Note Card Beside Ongoing Project -->
+      <div class="col-lg-5">
+        <div class="surface-card next-slot-card h-100 p-4 p-lg-5 d-flex flex-column justify-content-center">
+          <span class="next-icon mb-3" aria-hidden="true">
+            <i class="bi bi-plus-circle-dotted"></i>
+          </span>
+          <h3 class="h5 fw-bold mb-2">More projects in progress</h3>
+          <p class="text-muted-custom small mb-4">
+            I prefer showcasing genuine work I have personally built or contributed to. New
+            frontend, Angular, and data-focused projects will be added here as they are completed.
+          </p>
+          <a href="#contact" class="btn-glass align-self-start">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i>Discuss a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

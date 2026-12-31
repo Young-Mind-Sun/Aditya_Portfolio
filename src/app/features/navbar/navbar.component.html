@@ -1,0 +1,98 @@
+<header
+  class="portfolio-navbar fixed-top"
+  [class.navbar-scrolled]="isScrolled() || isMenuOpen()"
+>
+  <nav class="navbar navbar-expand-lg py-3" aria-label="Primary navigation">
+    <div class="container">
+      <!-- Brand -->
+      <a
+        class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none"
+        href="#home"
+        (click)="onNavClick('home')"
+      >
+        <span class="brand-mark font-mono-label" aria-hidden="true">{{ initials().slice(0, 2) }}</span>
+        <span class="brand-text">{{ brandName() }}</span>
+      </a>
+
+      <!-- Mobile Actions -->
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="themeService.toggleTheme()"
+          [attr.aria-label]="
+            themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+          "
+        >
+          <i
+            class="bi"
+            [class.bi-sun-fill]="themeService.theme() === 'dark'"
+            [class.bi-moon-stars-fill]="themeService.theme() === 'light'"
+            aria-hidden="true"
+          ></i>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="isMenuOpen()"
+          aria-controls="primaryNavMenu"
+          aria-label="Toggle navigation menu"
+        >
+          <i
+            class="bi"
+            [class.bi-list]="!isMenuOpen()"
+            [class.bi-x-lg]="isMenuOpen()"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+
+      <!-- Links -->
+      <div
+        id="primaryNavMenu"
+        class="collapse navbar-collapse"
+        [class.show]="isMenuOpen()"
+      >
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          @for (item of navItems(); track item.id) {
+            <li class="nav-item">
+              <a
+                class="nav-link nav-link-custom"
+                [class.active]="scrollSpy.activeSection() === item.id"
+                [attr.href]="'#' + item.id"
+                [attr.aria-current]="scrollSpy.activeSection() === item.id ? 'true' : null"
+                (click)="onNavClick(item.id)"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          }
+
+          <!-- Desktop Theme Toggle -->
+          <li class="nav-item d-none d-lg-block ms-lg-3">
+            <button
+              type="button"
+              class="icon-btn"
+              (click)="themeService.toggleTheme()"
+              [attr.aria-label]="
+                themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+              "
+              [title]="
+                themeService.theme() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'
+              "
+            >
+              <i
+                class="bi"
+                [class.bi-sun-fill]="themeService.theme() === 'dark'"
+                [class.bi-moon-stars-fill]="themeService.theme() === 'light'"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

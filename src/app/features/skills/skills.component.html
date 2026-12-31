@@ -1,0 +1,47 @@
+<section id="skills" class="portfolio-section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Skills &amp; Interests"
+      title="Technologies I work with"
+      subtitle="Core frontend skills used in real development, kept clearly distinct from topics I am actively exploring."
+    />
+
+    <div class="row g-4">
+      @for (group of skillGroups(); track group.title) {
+        <div class="col-md-6">
+          <article
+            class="surface-card surface-card-hover h-100 p-4"
+            [class.exploring-card]="group.subtle"
+          >
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <span class="skill-icon" aria-hidden="true">
+                  <i [class]="'bi ' + group.icon"></i>
+                </span>
+                <h3 class="h5 fw-bold mb-0">{{ group.title }}</h3>
+              </div>
+
+              @if (group.badge) {
+                <span
+                  [class]="group.subtle ? 'status-pill-progress' : 'tech-pill'"
+                >
+                  {{ group.badge }}
+                </span>
+              }
+            </div>
+
+            <p class="text-muted-custom small mb-3">{{ group.description }}</p>
+
+            <div class="d-flex flex-wrap gap-2">
+              @for (item of group.items; track item) {
+                <span [class]="group.subtle ? 'tech-pill-subtle' : 'tech-pill'">
+                  {{ item }}
+                </span>
+              }
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>

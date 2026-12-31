@@ -1,0 +1,123 @@
+@if (project(); as proj) {
+  <div
+    class="modal-backdrop-custom"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'modal-title-' + proj.id"
+    (click)="close()"
+  >
+    <div class="modal-dialog-custom surface-card" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="modal-header-custom">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span
+              [class]="proj.status === 'In Progress' ? 'status-pill-progress' : 'status-pill-success'"
+            >
+              @if (proj.status === 'In Progress') {
+                <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+              } @else {
+                <i class="bi bi-star-fill" aria-hidden="true"></i>
+              }
+              {{ proj.status }}
+            </span>
+            <span class="small font-mono-label text-muted-custom">{{ proj.role }}</span>
+          </div>
+          <h3 [id]="'modal-title-' + proj.id" class="h4 fw-bold mb-1">{{ proj.title }}</h3>
+          <p class="small text-muted-custom mb-0">{{ proj.subtitle }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="close-btn"
+          (click)="close()"
+          aria-label="Close project details"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body-custom">
+        <!-- Screenshot Gallery -->
+        @if (proj.screenshots.length > 0) {
+          @let activeShot = proj.screenshots[activeImageIndex()];
+          <div class="gallery-stage mb-3">
+            <div class="gallery-frame" [class.gallery-crop-bottom]="activeShot.cropBottom">
+              <img [src]="activeShot.src" [alt]="activeShot.alt" class="gallery-img" />
+            </div>
+            <p class="gallery-caption small text-muted-custom mt-2 mb-0">
+              <i class="bi bi-image me-1" aria-hidden="true"></i>{{ activeShot.caption }}
+            </p>
+          </div>
+
+          @if (proj.screenshots.length > 1) {
+            <div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Project screenshots">
+              @for (shot of proj.screenshots; track shot.src; let i = $index) {
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeImageIndex() === i"
+                  class="thumb-btn"
+                  [class.active]="activeImageIndex() === i"
+                  (click)="selectImage(i)"
+                >
+                  <img [src]="shot.src" [alt]="shot.alt" class="thumb-img" />
+                </button>
+              }
+            </div>
+          }
+        }
+
+        <div class="mb-4">
+          <h4 class="h6 fw-bold text-uppercase font-mono-label modal-section-title mb-2">
+            Overview
+          </h4>
+          <p class="text-secondary-custom mb-0">{{ proj.details }}</p>
+        </div>
+
+        <div class="mb-4">
+          <h4 class="h6 fw-bold text-uppercase font-mono-label modal-section-title mb-2">
+            Key Highlights
+          </h4>
+          <ul class="highlight-list mb-0">
+            @for (point of proj.highlights; track point) {
+              <li class="text-secondary-custom">{{ point }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="mb-4">
+          <h4 class="h6 fw-bold text-uppercase font-mono-label modal-section-title mb-2">
+            Technologies
+          </h4>
+          <div class="d-flex flex-wrap gap-2">
+            @for (tech of proj.technologies; track tech) {
+              <span class="tech-pill">{{ tech }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Genuine Links Only -->
+        <div class="pt-3 border-top border-subtle-custom d-flex flex-wrap align-items-center gap-3">
+          @if (proj.liveUrl) {
+            <a [href]="proj.liveUrl" target="_blank" rel="noopener noreferrer" class="btn-aurora">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Live Demo
+            </a>
+          }
+          @if (proj.githubUrl) {
+            <a [href]="proj.githubUrl" target="_blank" rel="noopener noreferrer" class="btn-glass">
+              <i class="bi bi-github" aria-hidden="true"></i>View Code
+            </a>
+          }
+          @if (!proj.liveUrl && !proj.githubUrl) {
+            <span class="small text-muted-custom">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+              Public repository / live demo link not attached yet. Available to discuss in interviews.
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

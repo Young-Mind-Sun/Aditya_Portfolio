@@ -1,0 +1,32 @@
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="aurora-backdrop" aria-hidden="true"></div>
+
+<app-navbar
+  [navItems]="navItems"
+  [brandName]="profile.name"
+  [initials]="profile.initials"
+/>
+
+<main id="main-content">
+  <app-hero [profile]="profile" (notify)="showToast($event)" />
+  <hr class="section-divider" />
+
+  <app-about [focusAreas]="focusAreas" />
+  <hr class="section-divider" />
+
+  <app-skills [skillGroups]="skillGroups" />
+  <hr class="section-divider" />
+
+  <app-experience [experiences]="experiences" [education]="education" />
+  <hr class="section-divider" />
+
+  <app-projects [projects]="projects" (selectProject)="openProject($event)" />
+  <hr class="section-divider" />
+
+  <app-contact [profile]="profile" (notify)="showToast($event)" />
+</main>
+
+<app-footer [profile]="profile" [navItems]="navItems" />
+
+<app-project-modal [project]="selectedProject()" (closed)="closeProject()" />
+<app-toast [message]="toastMessage()" [visible]="toastVisible()" />

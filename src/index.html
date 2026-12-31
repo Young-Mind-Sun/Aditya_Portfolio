@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aditya Gujar Pasi — Frontend Developer | Angular Developer</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio of Aditya Gujar Pasi — BCA student and Frontend / Angular Developer based in Jabalpur, Madhya Pradesh, India. Ex-intern at Crimsons Systems (PolyGlotAI). Building responsive web interfaces with Angular and Bootstrap, exploring Data Analytics and AI technologies."
+    />
+    <meta name="author" content="Aditya Gujar Pasi" />
+    <meta
+      name="keywords"
+      content="Aditya Gujar Pasi, Frontend Developer, Angular Developer, Bootstrap, TypeScript, JavaScript, Jabalpur, Portfolio, PolyGlotAI, Crimsons Systems, BCA"
+    />
+    <meta name="theme-color" content="#050816" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aditya Gujar Pasi — Frontend Developer | Angular Developer" />
+    <meta
+      property="og:description"
+      content="Frontend &amp; Angular Developer based in Jabalpur, India. Ex-intern at Crimsons Systems (PolyGlotAI). Open to frontend roles and freelance projects."
+    />
+    <meta property="og:image" content="images/profile.jpg" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Aditya Gujar Pasi — Frontend Developer | Angular Developer" />
+    <meta
+      property="twitter:description"
+      content="Frontend &amp; Angular Developer building clean, responsive web applications with Angular and Bootstrap."
+    />
+    <meta property="twitter:image" content="images/profile.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme immediately to avoid flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('agp-portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-bs-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#050816' : '#F4F7FC');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

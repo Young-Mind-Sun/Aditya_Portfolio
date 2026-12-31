@@ -1,0 +1,231 @@
+<section id="contact" class="portfolio-section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Contact"
+      title="Let's connect &amp; build something clean"
+      subtitle="Open to frontend / Angular developer roles and freelance projects. Feel free to send a message or reach out directly."
+    />
+
+    <div class="row g-4 align-items-stretch">
+      <!-- Direct Contact & Socials -->
+      <div class="col-lg-5">
+        <div class="surface-card h-100 p-4 p-lg-5 d-flex flex-column justify-content-between gap-4">
+          <div>
+            <h3 class="h5 fw-bold mb-2">Direct Contact</h3>
+            <p class="text-muted-custom small mb-4">
+              Based in {{ profile().location }}. Quickest way to reach me is via email or the
+              contact form.
+            </p>
+
+            <!-- Email Card -->
+            <div class="email-box p-3 mb-3">
+              <div class="small text-muted-custom mb-1">
+                Email
+                @if (profile().isEmailPlaceholder) {
+                  <span class="placeholder-tag ms-1">Placeholder</span>
+                }
+              </div>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <a [href]="'mailto:' + profile().email" class="email-link fw-semibold text-break">
+                  {{ profile().email }}
+                </a>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="mini-action-btn"
+                    (click)="copyEmail()"
+                    aria-label="Copy email address"
+                    title="Copy Email"
+                  >
+                    <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  </button>
+                  <a
+                    [href]="'mailto:' + profile().email"
+                    class="mini-action-btn"
+                    aria-label="Send email"
+                    title="Open Mail App"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resume Download -->
+            <div class="mt-3">
+              @if (profile().hasResumeFile) {
+                <a [href]="profile().resumeUrl" download="Aditya_Gujar_Pasi_Resume.pdf" class="btn-glass w-100">
+                  <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                  Download Resume PDF
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="btn-glass w-100"
+                  (click)="onLinkPlaceholder('Resume PDF')"
+                >
+                  <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                  Resume PDF (Upload Pending)
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div>
+            <div class="small font-mono-label text-muted-custom text-uppercase mb-2">
+              Social Profiles
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              @if (profile().githubUrl) {
+                <a
+                  [href]="profile().githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-glass flex-fill"
+                >
+                  <i class="bi bi-github" aria-hidden="true"></i>GitHub
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="btn-glass flex-fill"
+                  (click)="onLinkPlaceholder('GitHub')"
+                >
+                  <i class="bi bi-github" aria-hidden="true"></i>GitHub
+                </button>
+              }
+
+              @if (profile().linkedinUrl) {
+                <a
+                  [href]="profile().linkedinUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-glass flex-fill"
+                >
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="btn-glass flex-fill"
+                  (click)="onLinkPlaceholder('LinkedIn')"
+                >
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form (Formspree-ready) -->
+      <div class="col-lg-7">
+        <div class="surface-card h-100 p-4 p-lg-5">
+          <h3 class="h5 fw-bold mb-1">Send a Message</h3>
+          <p class="text-muted-custom small mb-4">
+            Powered by Formspree (no custom backend required).
+          </p>
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="contactName" class="form-label small fw-medium">Your Name</label>
+                <input
+                  id="contactName"
+                  type="text"
+                  class="form-control portfolio-input"
+                  [class.is-invalid]="hasError('name')"
+                  formControlName="name"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                />
+                @if (hasError('name')) {
+                  <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label for="contactEmail" class="form-label small fw-medium">Email Address</label>
+                <input
+                  id="contactEmail"
+                  type="email"
+                  class="form-control portfolio-input"
+                  [class.is-invalid]="hasError('email')"
+                  formControlName="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                />
+                @if (hasError('email')) {
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="contactSubject" class="form-label small fw-medium">Subject</label>
+                <input
+                  id="contactSubject"
+                  type="text"
+                  class="form-control portfolio-input"
+                  [class.is-invalid]="hasError('subject')"
+                  formControlName="subject"
+                  placeholder="Job opportunity / Freelance project"
+                />
+                @if (hasError('subject')) {
+                  <div class="invalid-feedback">Please add a brief subject.</div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="contactMessage" class="form-label small fw-medium">Message</label>
+                <textarea
+                  id="contactMessage"
+                  rows="5"
+                  class="form-control portfolio-input"
+                  [class.is-invalid]="hasError('message')"
+                  formControlName="message"
+                  placeholder="Tell me a bit about the role or project..."
+                ></textarea>
+                @if (hasError('message')) {
+                  <div class="invalid-feedback">
+                    Please write a short message (at least 10 characters).
+                  </div>
+                }
+              </div>
+
+              @if (feedbackType() !== 'none') {
+                <div class="col-12">
+                  <div
+                    class="feedback-banner small"
+                    [class.feedback-success]="feedbackType() === 'success'"
+                    [class.feedback-warning]="feedbackType() === 'warning'"
+                    [class.feedback-error]="feedbackType() === 'error'"
+                    role="alert"
+                  >
+                    {{ feedbackMessage() }}
+                  </div>
+                </div>
+              }
+
+              <div class="col-12 pt-1">
+                <button
+                  type="submit"
+                  class="btn-aurora submit-btn"
+                  [disabled]="isSubmitting()"
+                >
+                  @if (isSubmitting()) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    Sending...
+                  } @else {
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    Send Message
+                  }
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

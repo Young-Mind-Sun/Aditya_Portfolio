@@ -1,0 +1,45 @@
+.portfolio-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+}
+
+.footer-sub {
+  font-size: 0.8rem;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--accent-sky);
+}
+
+.back-top-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.back-top-btn:hover,
+.back-top-btn:focus-visible {
+  color: var(--accent-sky);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
