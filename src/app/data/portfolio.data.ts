@@ -37,7 +37,7 @@ export const PORTFOLIO_PROFILE: ProfileData = {
 
   // Paste your specific Formspree form endpoint here (NOT the /forms dashboard URL):
   // Inside Formspree -> click your form -> Integration -> copy https://formspree.io/f/xxxxxxxx
-  formspreeEndpoint: 'https://formspree.io/f/YOUR_FORM_ID',
+  formspreeEndpoint: 'https://formspree.io/f/xoewblzz',
 };
 
 export const NAV_ITEMS: NavItem[] = [

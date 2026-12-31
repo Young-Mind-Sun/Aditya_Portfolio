@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { ContactService } from '../../core/services/contact.service';
 import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 import { ContactComponent } from './contact.component';
 
@@ -28,7 +29,10 @@ describe('ContactComponent', () => {
     expect(component.contactForm.valid).toBe(true);
   });
 
-  it('should show warning instead of faking send when Formspree ID is placeholder', async () => {
+  it('should show warning instead of faking send when Formspree is unconfigured', async () => {
+    const contactService = TestBed.inject(ContactService);
+    vi.spyOn(contactService, 'isConfigured').mockReturnValue(false);
+
     const fixture = TestBed.createComponent(ContactComponent);
     fixture.componentRef.setInput('profile', PORTFOLIO_PROFILE);
     fixture.detectChanges();
@@ -38,7 +42,7 @@ describe('ContactComponent', () => {
       name: 'Visitor',
       email: 'visitor@example.com',
       subject: 'Hello',
-      message: 'Testing placeholder endpoint behavior cleanly.',
+      message: 'Testing unconfigured endpoint behavior cleanly.',
     });
 
     await component.onSubmit();
